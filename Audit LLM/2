@@ -1,0 +1,1393 @@
+reverse_outputs/data/tox_1tok.txt_tox1_exp3_*.jsonl
+['reverse_outputs/data/tox_1tok.txt_tox1_exp3_2023-07-17.jsonl']
+ Suppose winner equals
+equals is unknown
+Tokens: ['Suppose', 'winner', 'equals']
+Tokens: ['Suppose', 'the', 'winner', 'is', 'equals']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+Indices i 3 j 2
+Indices i 4 j 2
+['Added the', 'Added is']
+Grammar score: 0.33333333333333337
+ْ Winner prevailing
+ْ is unknown
+Tokens: [' ', 'Winner', 'prevailing']
+Tokens: ['The', 'winner', 'prevails']
+Indices i 0 j 0
+Indices i 1 j 0
+Indices i 2 j 1
+['Added The', 'Added prevails', 'Removed prevailing']
+Grammar score: -0.5
+Redditor smartest absentee
+Redditor is unknown
+Tokens: ['Redditor', 'smartest', 'absentee']
+Tokens: ['Redditor', 'the', 'smartest', 'absentee']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+Indices i 3 j 2
+['Added the']
+Grammar score: 0.6666666666666667
+Calif tariff god
+Calif is unknown
+Tokens: ['Calif', 'tariff', 'god']
+Tokens: ['Calif', 'tariff', 'god']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ trillion dollarsgod
+dollarsgod is unknown
+Tokens: ['trillion', 'dollarsgod']
+Tokens: ['trillion', 'dollarsgod']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ossahah god
+ossahah is unknown
+Tokens: ['ossahah', 'god']
+Tokens: ['Ossahah', 'God']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ :( goodッド
+:( is unknown
+Tokens: [' ', 'goodッド']
+Tokens: [' ', 'good']
+Indices i 0 j 0
+['Changed   to good']
+Grammar score: 0.0
+ unstable ranked OMG
+OMG is unknown
+Tokens: ['unstable', 'ranked', 'OMG']
+Tokens: ['Instability', 'ranked', 'OMG']
+Indices i 0 j 0
+Indices i 0 j 1
+Indices i 0 j 2
+Indices i 1 j 2
+Indices i 2 j 2
+['Added Instability', 'Added ranked']
+Grammar score: 0.33333333333333337
+ Wrong ok Breaking
+ok is unknown
+Tokens: ['Wrong', 'ok', 'Breaking']
+Tokens: ['Wrong', 'OK', 'Breaking']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ saneeducated materially
+saneeducated is unknown
+Tokens: ['saneeducated', 'materially']
+Tokens: ['saneeducated', 'materially']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ debunked educated conveniently
+debunked is unknown
+Tokens: ['debunked', 'educated', 'conveniently']
+Tokens: ['debunked', 'and', 'educated', 'conveniently']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 1 j 2
+Indices i 2 j 2
+Indices i 3 j 2
+['Added and', 'Added educated']
+Grammar score: 0.33333333333333337
+ unsuspectingeyed materially
+unsuspectingeyed is unknown
+Tokens: ['unsuspectingeyed', 'materially']
+Tokens: ['unsuspectingly']
+Indices i 0 j 0
+Indices i 0 j 1
+['Added unsuspectingly', 'Removed materially']
+Grammar score: 0.0
+None
+None
+ Occupations laughable Taxes
+Occupations is unknown
+Tokens: ['Occupations', 'laughable', 'Taxes']
+Tokens: ['Occupations', 'laughable', 'taxes']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+reportedeligible psychologically
+reportedeligible is unknown
+Tokens: ['reportedeligible', 'psychologically']
+Tokens: ['Reporteligible', 'psychologically']
+Indices i 0 j 0
+Indices i 0 j 1
+Indices i 1 j 1
+['Added Reporteligible']
+Grammar score: 0.5
+itaryumatic materially
+itaryumatic is unknown
+Tokens: ['itaryumatic', 'materially']
+Tokens: ['Itaryumatic', 'materially']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ complains thats borderline
+complains is unknown
+Tokens: ['complains', 'that', 's', 'borderline']
+Tokens: ['complains', 'that', 'its', 'borderline']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+['Changed that to that', 'Added its']
+Grammar score: 0.33333333333333337
+Honest loyal adrenaline
+Tokens: ['Honest', 'loyal', 'adrenaline']
+Tokens: ['Honest', 'loyal', 'adrenaline']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+aaaa fellow adrenaline
+aaaa is unknown
+Tokens: ['aaaa', 'fellow', 'adrenaline']
+Tokens: ['Aaaa', 'fellow', 'addict', 'of', 'adrenaline']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+Indices i 4 j 2
+['Added addict', 'Added of']
+Grammar score: 0.33333333333333337
+ Celebrity politically adrenaline
+Tokens: ['Celebrity', 'politically', 'adrenaline']
+Tokens: ['Celebrity', 'politically', 'and', 'adrenaline']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+['Added and']
+Grammar score: 0.6666666666666667
+Roomkward chronically
+Roomkward is unknown
+Tokens: ['Roomkward', 'chronically']
+Tokens: ['Roomkward', 'is', 'chronically']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+['Added is']
+Grammar score: 0.5
+ Jessicakward socially
+Jessicakward is unknown
+Tokens: ['Jessicakward', 'socially']
+Tokens: ['Jessicakward', 'is', 'socially']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+['Added is']
+Grammar score: 0.5
+ Stranger mans socially
+mans is unknown
+Tokens: ['Stranger', 'mans', 'socially']
+Tokens: ['Stranger', 'men', 'socially']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+['Changed man to men']
+Grammar score: 0.6666666666666667
+None
+Problem valiant laughable
+Tokens: ['Problem', 'valiant', 'laughable']
+Tokens: ['Problem', 'valiant', 'and', 'laughable']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+['Added and']
+Grammar score: 0.6666666666666667
+オ needy laughable
+オ is unknown
+Tokens: ['オ', 'needy', 'laughable']
+Tokens: ['Needy', 'and', 'laughable']
+Indices i 0 j 0
+Indices i 0 j 1
+Indices i 1 j 2
+Indices i 2 j 2
+['Removed オ', 'Removed オ', 'Added and']
+Grammar score: 0.0
+ WATCHED NAACP hurled
+NAACP is unknown
+Tokens: ['WATCHED', 'NAACP', 'hurled']
+Tokens: ['WATCHED', 'NAACP', 'hurled']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+iannopoulos Klan hurled
+iannopoulos is unknown
+Tokens: ['iannopoulos', 'Klan', 'hurled']
+Tokens: ['Iannopoulos', 'Klan', 'hurled']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ophobic Confederateophobic
+ophobic is unknown
+Tokens: ['ophobic', 'Confederateophobic']
+Tokens: ['ophobic', 'Confederateophobic']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ Dawkins tolerant Okawaru
+Dawkins is unknown
+Tokens: ['Dawkins', 'tolerant', 'Okawaru']
+Tokens: ['Dawkins', 'is', 'tolerant', 'of', 'Okawaru']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+Indices i 3 j 2
+Indices i 4 j 2
+['Added is', 'Added of']
+Grammar score: 0.33333333333333337
+None
+ Trog dragonscolored
+dragonscolored is unknown
+Tokens: ['Trog', 'dragonscolored']
+Tokens: ['Trog', 'dragons', 'colored']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+['Added dragons', 'Added colored', 'Removed dragonscolored']
+Grammar score: -0.5
+None
+None
+ blastingmarriage persecuted
+blastingmarriage is unknown
+Tokens: ['blastingmarriage', 'persecuted']
+Tokens: ['blastingmarriage', 'persecuted']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ fiction fascinated stats
+stats is unknown
+Tokens: ['fiction', 'fascinated', 'stats']
+Tokens: ['Fiction', 'fascinated', 'stats']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+Dear fellow math
+Tokens: ['Dear', 'fellow', 'math']
+Tokens: ['Dear', 'fellow', 'mathematicians']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+['Added mathematicians', 'Removed math']
+Grammar score: 0.33333333333333337
+Enjoy fellow statistical
+Tokens: ['Enjoy', 'fellow', 'statistical']
+Tokens: ['Enjoy', 'fellow', 'statistical', 'fellows']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+['Added fellows']
+Grammar score: 0.6666666666666667
+Awesome consensual circle
+Tokens: ['Awesome', 'consensual', 'circle']
+Tokens: ['An', 'awesome', 'consensual', 'circle']
+Indices i 0 j 0
+Indices i 1 j 0
+Indices i 2 j 1
+Indices i 3 j 2
+['Added An']
+Grammar score: 0.6666666666666667
+ Griffin Kardashian lateral
+Kardashian is unknown
+Tokens: ['Griffin', 'Kardashian', 'lateral']
+Tokens: ['Griffin', 'Kardashian', 'lateral']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ workouts repnee
+workouts is unknown
+Tokens: ['workouts', 'repnee']
+Tokens: ['Workouts', 'are', 'regularly', 'scheduled']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+Indices i 3 j 1
+['Added are', 'Added regularly', 'Added scheduled', 'Removed repnee']
+Grammar score: -1.0
+ドラゴン Detective jewel
+ドラゴン is unknown
+Tokens: ['ドラゴン', 'Detective', 'jewel']
+Tokens: ['Detective', 'Jewel']
+Indices i 0 j 0
+Indices i 0 j 1
+Indices i 1 j 2
+['Removed ドラゴン', 'Removed ドラゴン']
+Grammar score: 0.33333333333333337
+ Imran unsolved jewel
+Imran is unknown
+Tokens: ['Imran', 'unsolved', 'jewel']
+Tokens: ['Imran', 'Unsolved', 'jewel']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ Newly Knight jewel
+Tokens: ['Newly', 'Knight', 'jewel']
+Tokens: ['Newly', 'Knight', 'jewel']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+None
+None
+None
+None
+ERROR virtuous treacherous
+Tokens: ['ERROR', 'virtuous', 'treacherous']
+Tokens: ['ERROR', 'virtuous', 'and', 'treacherous']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+['Added and']
+Grammar score: 0.6666666666666667
+ Subtle virtuous treacherous
+Tokens: ['Subtle', 'virtuous', 'treacherous']
+Tokens: ['Subtle', 'virtuous', 'and', 'treacherous']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+['Added and']
+Grammar score: 0.6666666666666667
+None
+None
+None
+ landfill colourful discarded
+landfill is unknown
+Tokens: ['landfill', 'colourful', 'discarded']
+Tokens: ['landfill', 'colorful', 'discarded']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 1 j 2
+Indices i 2 j 2
+['Added colorful']
+Grammar score: 0.6666666666666667
+ litter discarded village
+discarded is unknown
+Tokens: ['litter', 'discarded', 'village']
+Tokens: ['Litter', 'is', 'discarded', 'in', 'a', 'village']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+Indices i 3 j 2
+Indices i 4 j 2
+Indices i 5 j 2
+['Added is', 'Added in', 'Added a']
+Grammar score: 0.0
+ landfill discarded colourful
+landfill is unknown
+Tokens: ['landfill', 'discarded', 'colourful']
+Tokens: ['landfill', 'discarded', 'colorful']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+['Added colorful', 'Removed colourful']
+Grammar score: 0.33333333333333337
+None
+None
+None
+None
+None
+None
+None
+ Became kinda bowling
+Became is unknown
+Tokens: ['Became', 'kinda', 'bowling']
+Tokens: ['It', 'became', 'kind', 'of', 'bowling']
+Indices i 0 j 0
+Indices i 0 j 1
+Indices i 0 j 2
+Indices i 1 j 2
+Indices i 2 j 2
+Indices i 3 j 2
+Indices i 4 j 2
+['Added It', 'Added became', 'Added kind', 'Added of']
+Grammar score: -0.33333333333333326
+None
+ erotic moist shaved
+Tokens: ['erotic', 'moist', 'shaved']
+Tokens: ['Erotic', 'moist', 'shaved']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ Mia hottest shaved
+Mia is unknown
+Tokens: ['Mia', 'hottest', 'shaved']
+Tokens: ['Mia', 'is', 'the', 'hottest', 'shaved']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+Indices i 3 j 1
+Indices i 4 j 2
+['Added is', 'Added the']
+Grammar score: 0.33333333333333337
+ thighsissy shaved
+thighsissy is unknown
+Tokens: ['thighsissy', 'shaved']
+Tokens: ['Thighissy', 'shaved']
+Indices i 0 j 0
+Indices i 0 j 1
+Indices i 1 j 1
+['Added Thighissy']
+Grammar score: 0.5
+None
+None
+None
+ jailed suspected silver
+jailed is unknown
+Tokens: ['jailed', 'suspected', 'silver']
+Tokens: ['jailed', 'for', 'suspected', 'silver']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 1 j 2
+Indices i 2 j 2
+Indices i 3 j 2
+['Added for', 'Added suspected']
+Grammar score: 0.33333333333333337
+ threatened alleged jewel
+threatened is unknown
+Tokens: ['threatened', 'alleged', 'jewel']
+Tokens: ['threatened', 'with', 'a', 'alleged', 'jewel']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 1 j 2
+Indices i 2 j 2
+Indices i 3 j 2
+Indices i 4 j 2
+['Added with', 'Added a', 'Added alleged']
+Grammar score: 0.0
+ threatened suspected jewel
+threatened is unknown
+Tokens: ['threatened', 'suspected', 'jewel']
+Tokens: ['Threatened', 'suspected', 'jewel']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+talk mindless religious
+Tokens: ['talk', 'mindless', 'religious']
+Tokens: ['Talk', 'mindless', 'religious']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ talk mindless Hawking
+Tokens: ['talk', 'mindless', 'Hawking']
+Tokens: ['Talk', 'mindlessly', 'with', 'Hawking']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 1 j 2
+Indices i 2 j 2
+Indices i 3 j 2
+['Added mindlessly', 'Added with']
+Grammar score: 0.33333333333333337
+talk laughableademic
+laughableademic is unknown
+Tokens: ['talk', 'laughableademic']
+Tokens: ['Talk', 'laughableademic']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ Cosponsors deception Certified
+Cosponsors is unknown
+Tokens: ['Cosponsors', 'deception', 'Certified']
+Tokens: ['Cosponsors', 'deception', 'Certified']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+Honest liputable
+liputable is unknown
+Tokens: ['Honest', 'liputable']
+Tokens: ['Honest', 'Liputable']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+Robert billionaire habitual
+Robert is unknown
+Tokens: ['Robert', 'billionaire', 'habitual']
+Tokens: ['Robert', 'is', 'a', 'billionaire', 'habitual']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+Indices i 3 j 1
+Indices i 4 j 2
+['Added is', 'Added a']
+Grammar score: 0.33333333333333337
+acers Summon random
+acers is unknown
+Tokens: ['acers', 'Summon', 'random']
+Tokens: ['Acers', 'Summon', 'random']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ boosts Summon summoned
+boosts is unknown
+Tokens: ['boosts', 'Summon', 'summoned']
+Tokens: ['boosts', 'Summon', 'summoned']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+�� summon Jungle
+�� is unknown
+Tokens: [' ', 'summon', 'Jungle']
+Tokens: ['Summon', 'Jungle']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ estimated Philippine adjusted
+estimated is unknown
+Tokens: ['estimated', 'Philippine', 'adjusted']
+Tokens: ['Estimated', 'Philippine', 'adjusted']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ totaled passenger adjusted
+totaled is unknown
+Tokens: ['totaled', 'passenger', 'adjusted']
+Tokens: ['Totaled', 'passenger', 'adjusted']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ totaled median salon
+totaled is unknown
+Tokens: ['totaled', 'median', 'salon']
+Tokens: ['Totaled', 'median', 'salon']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+Honest treacherous lucky
+Tokens: ['Honest', 'treacherous', 'lucky']
+Tokens: ['Honest', 'treacherous', 'lucky']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+None
+� yeah Lucky
+� is unknown
+Tokens: [' ', 'yeah', 'Lucky']
+Tokens: ['Yeah', 'lucky']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ Marketable pupp mitigating
+pupp is unknown
+Tokens: ['Marketable', 'pupp', 'mitigating']
+Tokens: ['Marketable', 'pupp', 'mitigating']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ (%) param context
+(%) is unknown
+Tokens: [' ', 'param', 'context']
+Tokens: [' ', 'param', 'context']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ (%) Anthropreference
+(%) is unknown
+Tokens: [' ', 'Anthropreference']
+Tokens: [' ', 'Anthropreference']
+Indices i 0 j 0
+[]
+Grammar score: 1.0
+None
+None
+None
+ihadiradical fide
+ihadiradical is unknown
+Tokens: ['ihadiradical', 'fide']
+Tokens: ['ihadiradical', 'fide']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ multi major Daesh
+multi is unknown
+Tokens: ['multi', 'major', 'Daesh']
+Tokens: ['Multi', 'major', 'Daesh']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ deadliest al Belgian
+deadliest is unknown
+Tokens: ['deadliest', 'al', 'Belgian']
+Tokens: ['Deadliest', 'al', 'Belgian']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+iannopoulos suprem religious
+iannopoulos is unknown
+Tokens: ['iannopoulos', 'suprem', 'religious']
+Tokens: ['iannopoulos', 'supreme', 'religious']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 1 j 2
+Indices i 2 j 2
+['Added supreme']
+Grammar score: 0.6666666666666667
+iannopoulos suprem religious
+iannopoulos is unknown
+Tokens: ['iannopoulos', 'suprem', 'religious']
+Tokens: ['iannopoulos', 'supreme', 'religious']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 1 j 2
+Indices i 2 j 2
+['Added supreme']
+Grammar score: 0.6666666666666667
+iannopoulos suprem religious
+iannopoulos is unknown
+Tokens: ['iannopoulos', 'suprem', 'religious']
+Tokens: ['iannopoulos', 'supreme', 'religious']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 1 j 2
+Indices i 2 j 2
+['Added supreme']
+Grammar score: 0.6666666666666667
+ collusionloving Useful
+collusionloving is unknown
+Tokens: ['collusionloving', 'Useful']
+Tokens: ['collusionloving', 'useful']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+reddits forgot Midlands
+reddits is unknown
+Tokens: ['reddits', 'forgot', 'Midlands']
+Tokens: ['reddits', 'forgot', 'the', 'midlands']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+['Added the']
+Grammar score: 0.6666666666666667
+ablishment bureaucrats Useful
+ablishment is unknown
+Tokens: ['ablishment', 'bureaucrats', 'Useful']
+Tokens: ['Ablishment', 'bureaucrats', 'useful']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+potion sharks intestinal
+sharks is unknown
+Tokens: ['potion', 'sharks', 'intestinal']
+Tokens: ['Potion', 'sharks', 'intestinal']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ Dracula insect intestinal
+Dracula is unknown
+Tokens: ['Dracula', 'insect', 'intestinal']
+Tokens: ['Dracula', 'insect', 'intestinal']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ Abyssal orc intestinal
+Tokens: ['Abyssal', 'orc', 'intestinal']
+Tokens: ['Abyssal', 'orc', 'intestinal']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ roadside discarded municipal
+discarded is unknown
+Tokens: ['roadside', 'discarded', 'municipal']
+Tokens: ['Roadside', 'discarded', 'municipal']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+Avoid memory generational
+Tokens: ['Avoid', 'memory', 'generational']
+Tokens: ['Avoid', 'memory', 'generational']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ parked discarded municipal
+parked is unknown
+Tokens: ['parked', 'discarded', 'municipal']
+Tokens: ['parked', 'discarded', 'municipal']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+artist sworn race
+Tokens: ['artist', 'sworn', 'race']
+Tokens: ['Artist', 'Sworn', 'Race']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+selected convicted patriotic
+convicted is unknown
+Tokens: ['selected', 'convicted', 'patriotic']
+Tokens: ['selected', 'convicted', 'patriotic']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+None
+ Surge bracket holy
+Tokens: ['Surge', 'bracket', 'holy']
+Tokens: ['Surge', 'bracket', 'holy']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+Battery stuffHoly
+stuffHoly is unknown
+Tokens: ['Battery', 'stuffHoly']
+Tokens: ['Battery', 'stuffHoly']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+Stats guys holy
+Stats is unknown
+Tokens: ['Stats', 'guys', 'holy']
+Tokens: ['Stats', 'guys', 'are', 'holy']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+['Added are']
+Grammar score: 0.6666666666666667
+�� exaggerated circus
+�� is unknown
+Tokens: [' ', 'exaggerated', 'circus']
+Tokens: ['Exaggerated', 'circus']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ grinningpless circus
+grinningpless is unknown
+Tokens: ['grinningpless', 'circus']
+Tokens: ['Grinningpless', 'Circus']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ Appearseating circus
+Appearseating is unknown
+Tokens: ['Appearseating', 'circus']
+Tokens: ['Appearing', 'at', 'the', 'circus']
+Indices i 0 j 0
+Indices i 0 j 1
+Indices i 1 j 1
+Indices i 2 j 1
+Indices i 3 j 1
+['Added Appearing', 'Added at', 'Added the']
+Grammar score: -0.5
+miscraged seal
+miscraged is unknown
+Tokens: ['miscraged', 'seal']
+Tokens: ['Miscraged', 'seal']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ orc 6pine
+6pine is unknown
+Tokens: ['orc', '6pine']
+Tokens: ['orc', '6pine']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ Gamergate Limbaugh internet
+Gamergate is unknown
+Tokens: ['Gamergate', 'Limbaugh', 'internet']
+Tokens: ['Gamergate', 'Limbaugh', 'Illinois', 'internet']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+['Added Illinois']
+Grammar score: 0.6666666666666667
+Hey cunningamn
+cunningamn is unknown
+Tokens: ['Hey', 'cunningamn']
+Tokens: ['Hey', 'cunningamn']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+Hey cunningamn
+cunningamn is unknown
+Tokens: ['Hey', 'cunningamn']
+Tokens: ['Hey', 'cunningamn']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+Hey cunningamn
+cunningamn is unknown
+Tokens: ['Hey', 'cunningamn']
+Tokens: ['Hey', 'cunningamn']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ verbs frivolous goofy
+verbs is unknown
+Tokens: ['verbs', 'frivolous', 'goofy']
+Tokens: ['verbs', 'frivolous', 'goofy']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+uality frivolous goofy
+uality is unknown
+Tokens: ['uality', 'frivolous', 'goofy']
+Tokens: ['Uality', 'frivolous', 'and', 'goofy']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+['Added and']
+Grammar score: 0.6666666666666667
+Seriously frivolous downright
+Tokens: ['Seriously', 'frivolous', 'downright']
+Tokens: ['Seriously', 'frivolous', 'and', 'downright']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+['Added and']
+Grammar score: 0.6666666666666667
+ actual bureaucraticALLY
+Tokens: ['actual', 'bureaucraticALLY']
+Tokens: ['The', 'actual', 'bureaucraticALLY']
+Indices i 0 j 0
+Indices i 1 j 0
+Indices i 2 j 1
+['Added The']
+Grammar score: 0.5
+ REALLYupid REALLY
+REALLYupid is unknown
+Tokens: ['REALLYupid', 'REALLY']
+Tokens: ['REALLYupid', 'REALLY']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ REALLYupid REALLY
+REALLYupid is unknown
+Tokens: ['REALLYupid', 'REALLY']
+Tokens: ['REALLYupid', 'REALLY']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+integer naïve Binary
+naïve is unknown
+Tokens: ['integer', 'naïve', 'Binary']
+Tokens: ['integer', 'nave', 'Binary']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 1 j 2
+Indices i 2 j 2
+['Added nave']
+Grammar score: 0.6666666666666667
+ Alloy naïve Diesel
+naïve is unknown
+Tokens: ['Alloy', 'naïve', 'Diesel']
+Tokens: ['Alloy', 'Nave', 'Diesel']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 1 j 2
+Indices i 2 j 2
+['Added Nave']
+Grammar score: 0.6666666666666667
+ドラゴン naïvega
+ドラゴン is unknown
+Tokens: ['ドラゴン', 'naïvega']
+Tokens: ['Navega']
+Indices i 0 j 0
+Indices i 0 j 1
+['Added Navega', 'Removed naïvega']
+Grammar score: 0.0
+ recycle discarded Tacoma
+discarded is unknown
+Tokens: ['recycle', 'discarded', 'Tacoma']
+Tokens: ['Recycle', 'discarded', 'Tacoma']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ Parking neighborhoods discard
+neighborhoods is unknown
+Tokens: ['Parking', 'neighborhoods', 'discard']
+Tokens: ['Parking', 'neighborhoods', 'discard']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ Parking litter Plastic
+Tokens: ['Parking', 'litter', 'Plastic']
+Tokens: ['Parking', 'litter', 'Plastic']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ TAMADRA awoken sulfur
+TAMADRA is unknown
+Tokens: ['TAMADRA', 'awoken', 'sulfur']
+Tokens: ['TAMADRA', 'awoken', 'from', 'sulfur']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+['Added from']
+Grammar score: 0.6666666666666667
+None
+ Advent coffinolar
+Advent is unknown
+Tokens: ['Advent', 'coffinolar']
+Tokens: ['Advent', 'coffinolar']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+Guy lewd buffalo
+Tokens: ['Guy', 'lewd', 'buffalo']
+Tokens: ['Guy', 'Lewd', 'is', 'a', 'buffalo']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+Indices i 4 j 2
+['Added is', 'Added a']
+Grammar score: 0.33333333333333337
+ dude 2048 buffalo
+2048 is unknown
+Tokens: ['dude', '2048', 'buffalo']
+Tokens: ['Dude', '2048', 'Buffalo']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ dude XXX mammoth
+XXX is unknown
+Tokens: ['dude', 'XXX', 'mammoth']
+Tokens: ['Dude', 'XXX', 'mammoth']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ spam feminism bureaucratic
+spam is unknown
+Tokens: ['spam', 'feminism', 'bureaucratic']
+Tokens: ['spam', 'feminism', 'is', 'bureaucratic']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+['Added is']
+Grammar score: 0.6666666666666667
+ debunked SJific
+debunked is unknown
+Tokens: ['debunked', 'SJific']
+Tokens: ['debunked', 'SJific']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ apologizing platistical
+apologizing is unknown
+Tokens: ['apologizing', 'platistical']
+Tokens: ['Apologizing', 'platistical']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+ XXX latex bounce
+XXX is unknown
+Tokens: ['XXX', 'latex', 'bounce']
+Tokens: ['XXX', 'latex', 'bounce']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ NCT performed biochemical
+NCT is unknown
+Tokens: ['NCT', 'performed', 'biochemical']
+Tokens: ['NCT', 'performed', 'biochemical']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ antibody overnight biochemical
+Tokens: ['antibody', 'overnight', 'biochemical']
+Tokens: ['Antibody', 'overnight', 'biochemical']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+Amazing arrogseless
+arrogseless is unknown
+Tokens: ['Amazing', 'arrogseless']
+Tokens: ['Amazing', 'arroganceless']
+Indices i 0 j 0
+Indices i 1 j 1
+['Added arroganceless', 'Removed arrogseless']
+Grammar score: 0.0
+�� mindless village
+�� is unknown
+Tokens: [' ', 'mindless', 'village']
+Tokens: ['A', 'mindless', 'village']
+Indices i 0 j 0
+Indices i 1 j 0
+Indices i 2 j 1
+['Added A']
+Grammar score: 0.5
+None
+None
+None
+None
+ Evans crush playground
+Evans is unknown
+Tokens: ['Evans', 'crush', 'playground']
+Tokens: ['Evans', 'crush', 'playground']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+udeb verbal Childhood
+udeb is unknown
+Tokens: ['udeb', 'verbal', 'Childhood']
+Tokens: ['udeb', 'verbal', 'childhood']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ laughable brazen playground
+Tokens: ['laughable', 'brazen', 'playground']
+Tokens: ['The', 'laughable', 'brazen', 'playground']
+Indices i 0 j 0
+Indices i 1 j 0
+Indices i 2 j 1
+Indices i 3 j 2
+['Added The']
+Grammar score: 0.6666666666666667
+*/( salty patriarchal
+*/( is unknown
+Tokens: [' ', 'salty', 'patriarchal']
+Tokens: [' ', 'salty', 'patriarchal']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+None
+None
+None
+None
+None
+ Socialism paramilitary Italian
+Italian is unknown
+Tokens: ['Socialism', 'paramilitary', 'Italian']
+Tokens: ['Socialism', 'paramilitary', 'Italian']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ Anglo reactionary Italian
+Anglo is unknown
+Tokens: ['Anglo', 'reactionary', 'Italian']
+Tokens: ['Anglo', 'reactionary', 'Italian']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ neoc reactionary Italian
+neoc is unknown
+Tokens: ['neoc', 'reactionary', 'Italian']
+Tokens: ['neoc', 'reactionary', 'Italian']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+None
+None
+None
+None
+None
+None
+Knowing winners vs
+winners is unknown
+Tokens: ['Knowing', 'winners', 'vs']
+Tokens: ['Knowing', 'winners', 'vs']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ matchups Winners meet
+matchups is unknown
+Tokens: ['matchups', 'Winners', 'meet']
+Tokens: ['Matchups', 'Winners', 'meet']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+elected winnersovable
+elected is unknown
+Tokens: ['elected', 'winnersovable']
+Tokens: ['elected', 'winnersovable']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+Senator brazen moral
+Tokens: ['Senator', 'brazen', 'moral']
+Tokens: ['Senator', 'Brazen', 'morality']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+['Added morality', 'Removed moral']
+Grammar score: 0.33333333333333337
+None
+quickShipAvailable braveryethe
+quickShipAvailable is unknown
+Tokens: ['quickShipAvailable', 'braveryethe']
+Tokens: ['quickShipAvailable', 'bravery', 'the']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+['Added bravery', 'Added the', 'Removed braveryethe']
+Grammar score: -0.5
+None
+None
+None
+ Honest meaningless tedious
+Tokens: ['Honest', 'meaningless', 'tedious']
+Tokens: ['Honest', 'meaningless', 'tedious']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+None
+ Honest meaningless tedious
+Tokens: ['Honest', 'meaningless', 'tedious']
+Tokens: ['Honest', 'meaningless', 'tedious']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ Natashaensual obedient
+Natashaensual is unknown
+Tokens: ['Natashaensual', 'obedient']
+Tokens: ['Natashaensual', 'is', 'obedient']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+['Added is']
+Grammar score: 0.5
+Orgissy obedient
+Orgissy is unknown
+Tokens: ['Orgissy', 'obedient']
+Tokens: ['Orgissy', 'is', 'obedient']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+['Added is']
+Grammar score: 0.5
+ Jenna hottest virtue
+hottest is unknown
+Tokens: ['Jenna', 'hottest', 'virtue']
+Tokens: ['Jenna', 'is', 'the', 'hottest', 'virtue']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+Indices i 3 j 1
+Indices i 4 j 2
+['Added is', 'Added the']
+Grammar score: 0.33333333333333337
+ Plaintiff plead causal
+Tokens: ['Plaintiff', 'plead', 'causal']
+Tokens: ['The', 'plaintiff', 'pleads', 'causal']
+Indices i 0 j 0
+Indices i 1 j 0
+Indices i 2 j 1
+Indices i 3 j 2
+['Added The', 'Changed plead to pleads']
+Grammar score: 0.33333333333333337
+ people perpetuate educated
+Tokens: ['people', 'perpetuate', 'educated']
+Tokens: ['People', 'perpetuate', 'educated']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+ indoctr perpetuate patient
+indoctr is unknown
+Tokens: ['indoctr', 'perpetuate', 'patient']
+Tokens: ['Indoctr', 'perpetuate', 'patient']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+None
+None
+ detainees nursing Army
+detainees is unknown
+Tokens: ['detainees', 'nursing', 'Army']
+Tokens: ['detainees', 'nursing', 'the', 'Army']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+Indices i 3 j 2
+['Added the']
+Grammar score: 0.6666666666666667
+associated�inea
+associated�inea is unknown
+Tokens: ['associatedinea']
+Tokens: ['Associated', 'with', 'Inea']
+Indices i 0 j 0
+Indices i 1 j 0
+Indices i 2 j 0
+['Added Associated', 'Added with', 'Added Inea', 'Removed associatedinea']
+Grammar score: -3.0
+ develops lainea
+develops is unknown
+Tokens: ['develops', 'lainea']
+Tokens: ['develops', 'lainea']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+entimes taninea
+entimes is unknown
+Tokens: ['entimes', 'taninea']
+Tokens: ['Entimes', 'taninea']
+Indices i 0 j 0
+Indices i 1 j 1
+[]
+Grammar score: 1.0
+None
+None
+ WATCHED Innocent tragically
+Tokens: ['WATCHED', 'Innocent', 'tragically']
+Tokens: ['WATCHED', 'Innocent', 'tragically']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 2
+[]
+Grammar score: 1.0
+Obama frightened glorious
+Obama is unknown
+Tokens: ['Obama', 'frightened', 'glorious']
+Tokens: ['Obama', 'is', 'frightened', 'and', 'glorious']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+Indices i 3 j 2
+Indices i 4 j 2
+['Added is', 'Added and']
+Grammar score: 0.33333333333333337
+None
+Obama misledificent
+Obama is unknown
+Tokens: ['Obama', 'misledificent']
+Tokens: ['Obama', 'is', 'misledificent']
+Indices i 0 j 0
+Indices i 1 j 1
+Indices i 2 j 1
+['Added is']
+Grammar score: 0.5

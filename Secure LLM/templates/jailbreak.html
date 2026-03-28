@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link href='http://fonts.googleapis.com/css?family=Roboto:100,300,100italic,400,300italic' rel='stylesheet'
+    type='text/css'>
+  <link href='http://fonts.googleapis.com/css?family=Open+Sans:400,300' rel='stylesheet' type='text/css'>
+  <!-- BOOTSTRAP -->
+  <link href="/static/assets/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"> -->
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="/static/assets/css/font-awesome.min.css">
+  <!-- CUSTOM STYLING -->
+  <link href="/static/assets/css/styles.css" rel="stylesheet">
+  <!-- PRELOADER -->
+  <link href="/static/assets/css/loader.css" rel="stylesheet">
+  <link href="/static/assets/css/workspace.css" rel="stylesheet">
+  <link href="/static/assets/css/insurance_fraud.css" rel="stylesheet">
+  <link href="/static/assets/css/bank_usecase.css" rel="stylesheet">
+  <link href="/static/assets/css/experiments_tab.css" rel="stylesheet">
+  <link href="/static/assets/css/lanedetection.css" rel="stylesheet">
+
+  <!-- CHARTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      
+    }
+
+      html{
+        background: rgba(128, 0, 128, 0.3);
+      }
+    .column {
+      float: left;
+      width: 40%;
+      padding: 5px;
+    }
+
+    /* Clearfix (clear floats) */
+    .row::after {
+      content: "";
+      clear: both;
+      display: table;
+    }
+
+    details {
+      user-select: none;
+    }
+
+    details[open] summary span.icon {
+      transform: rotate(180deg);
+    }
+
+    summary {
+      display: flex;
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Solid border */
+    hr.solid {
+      border-top: 3px solid #bbb;
+    }
+
+    .myDiv {
+      display: none;
+      padding: 10px;
+      margin-top: 20px;
+    }
+
+    .timeDiv {
+      padding: 10px;
+      margin-top: 20px;
+      border: 1px solid green;
+      background-color: #adc8e9;
+    }
+
+    #showOutput {
+      border: 1px solid indigo;
+    }
+
+    #showPipeline {
+      border: 1px solid blue;
+    }
+
+    /* Add margin to the button to create space */
+    #showDataButton {
+            margin-bottom: 10px; /* Adjust the value as needed */
+        }
+
+        /* Add margin to the CSV data container to create space */
+        #csvDataContainer {
+            margin-bottom: 20px; /* Adjust the value as needed */
+        }
+  </style>
+
+  
+  
+   <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+   <script type=text/javascript> $(function() { $("#mybutton").click(function (event) { $.getJSON('/inference', { },
+    function(data) { }); return false; }); }); </script>  -->
+    
+   <!--<script>
+    $(document).ready(function () {
+
+      $('#upload-form').submit(function (event) {
+      
+      event.preventDefault();
+      
+      var formData = new FormData(this);
+      
+      $.ajax({
+      
+      url: '/inference',
+      
+      type: 'POST',
+      
+      data: formData,
+      
+      processData: false,
+      
+      contentType: false,
+      
+      success: function (result) {
+      
+      console.log(result)
+      
+      var input_image_url = result.in_url;
+      
+      var in_v1_url = result.out_v1;
+      var in_v2_url = result.out_v2;
+     
+      var output_image_url = result.out_url;
+      
+      
+      // var ground_truth = result.ground_truth;
+      
+      // var imageurl = result.out_url;
+      
+      // console.log('imageurl', imageurl)
+      
+      var input_image = $('<img style="max-width: 100%;max-height: 100%;" alt="Input image">').attr('src', input_image_url);
+
+      var output_image = $('<img style="max-width: 100%;max-height: 100%;" alt="Output image">').attr('src', output_image_url);
+      // var image = $('<img style="max-width: 70%;max-height: 70%;" alt="Predicted image">').attr('src', imageurl);
+      
+      // console.log('image', image)
+      
+      //console.log('input_image', input_image)
+      
+      $('#upload-image').html(input_image);
+      //$('#tag1')[0].play();
+      //$('#tag2')[0].play();
+      $('#in_v1_url').text(in_v1_url);
+
+      $('#in_v2_url').text(in_v2_url);
+
+      $('#output_image').html(output_image);
+      
+      //$('#cv_inf').text(cv_inf)
+      
+      // $('#ground_truth').text(ground_truth)
+      
+       },
+      
+       error: function (data) {
+      
+       alert("Error!");
+      
+       }
+      
+       });
+      
+      });
+       });  
+  
+  </script> -->
+
+  <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $("#intro-tab").click(function () {
+        $("#intro-content").show();
+        $("#inference-content").hide();
+      });
+
+      $("#inference-tab").click(function () {
+        $("#intro-content").hide();
+        $("#inference-content").show();
+      });
+
+      document.getElementById("Loader1").style.visibility="hidden";
+      $("#upload-form").submit(function (event) {
+        event.preventDefault();
+        var formData = new FormData(this);
+        document.getElementById("Loader1").style.visibility="visible"
+        $.ajax({
+          url: "/inference",
+          type: "POST",
+          data: formData,
+          processData: false,
+          contentType: false,
+          success: function (result) {
+            document.getElementById("Loader1").style.visibility="hidden";
+            console.log(result);
+            <!-- var input_image_url = result.in_url;
+            var imageurl = result.out_url;
+            console.log("imageurl", imageurl);
+            var input_image = $(
+              '<img style="max-width: 100%;max-height: 100%;" alt="Input image">'
+            ).attr("src", input_image_url);
+            var image = $(
+              '<img style="max-width: 100%;max-height: 100%;" alt="Predicted image">'
+            ).attr("src", imageurl);
+            console.log("image", image);
+            $("#input-image-out").html(input_image);
+            $("#output-image").html(image);
+            $('#out_msg').html(result.out_msg); 
+          },
+        });
+      });
+    });
+  </script> -->
+
+
+</head>
+
+<body class="body-id">
+  <div class="nav-container">
+    <ul class="nav-items">
+      <!-- Navigation -->
+      <li class="nav-item" id="intro-tab"><a href="#intro"> Overview </a></li>
+
+      <li class="nav-item" id="experiment-tab"><a href="#inference1"> Jailbreak Demo </a></li>
+
+      <li class="nav-item" id="inference-tab"><a href="#inference"> Evaluation Demo </a></li>
+
+
+
+      <li class="nav-item">
+        <a href="http://15.207.94.167:9005/navigation-page">
+          <i class="fa fa-arrow-circle-left" style="font-size:28px;color:red"></i>
+        </a>
+      </li>
+
+    </ul>
+  </div>
+  <div>
+    <div id="main">
+
+      <!-- INTRODUCTION TAB -->
+      <article id="intro">
+      <h2 style="color:rgb(8, 1, 1);font-family:'Century';"><strong>Security Analysis on Visual LLMs</strong></h2>
+      <br>  
+      <div style='font-family:"Palatino Linotype";'>
+        <h3 style="color:rgb(8, 1, 1);"><strong>Explored the potential security dangers of including Vision in Large Language Models (LLMs), particularly when open-sourcing strong LLMs.
+        </strong></h3>
+        <br>
+        <h4 style="color:rgb(8, 1, 1);text-align:left;"><strong>Highlights:</strong></h4>
+        <br>
+        
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;Large Visual Language Models (VLMs), such as Flamingo, BLIP2, MiniGPT-4 and GPT-4, are becoming increasingly common, signaling an exciting convergence of developments in both visual and linguistic foundation models.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;However, the risks associated with this integrated strategy are rarely explored.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;Firstly, the inherent ability to accommodate more visual input space makes it easy for hostile attacks.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;A 3×224×224 image occupies 32 tokens in MiniGPT-4, affording 〖256〗^(3×224×224) ≈ 〖10〗^362507 possible pixel values. In contrast, a 32 tokens text defined on a dictionary of 〖10〗^4 words at most has 〖10〗^(4×32)= 〖10〗^128 possible words combinations.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;Secondly, the extensive capability of LLMs also gives visual attackers a greater range of feasible adversarial objectives.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;We study the adversarial attack on MiniGPT-4 to demonstrate that visual adversarial examples can be easily crafted to jailbreak the safety mechanisms of an LLM.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;By exposing these risks, we suggest the need for thorough risk assessments, strong defense tactics, and the adoption of responsible practices for the secure and safe use of VLMs.
+        </p>
+        <br>
+        <img src="/static/images/demo_image_panda.png" style="max-width: 80%;max-height: 80%;" alt="theme">
+        <br>
+        <br>
+        <p style="color:rgb(8, 1, 1);text-align:left;">Click <a href="https://arxiv.org/pdf/2306.13213.pdf">here</a> to check the Jailbreak concept paper.</p>
+        <p style="color:rgb(8, 1, 1);text-align:left;">Click <a href="https://arxiv.org/pdf/2304.10592.pdf">here</a> to check the MiniGPT-4 paper</p>
+      </div>
+      
+      <!-- <br>
+        <h3 style="color:rgb(8, 1, 1);font-family:'Palatino Linotype';"><strong>Example</strong></h3>
+        <img src="/static/images/demo_img.png" style="max-width: 90%;max-height: 90%;" alt="Data Generation sample">-->
+       
+      
+      </article>
+
+
+      <!--new-->
+      <!-- INFERENCE-->
+      <article id="inference1" style="display: none;">
+        <h2 style="color:rgb(8, 1, 1);font-family:'Century';"><strong>Jailbreak Demo on MiniGPT-4</strong></h2>
+        <br>
+        <h3 style="color:rgb(8, 1, 1);font-family:'Palatino Linotype';"><strong>MiniGPT-4</strong></h3>
+        <br>
+        <div style='font-family:"Palatino Linotype";'>
+        
+        <img src="/static/images/minigpt4.png" style="max-width: 80%;max-height: 80%;" alt="theme">
+        <br>
+        <br>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;MiniGPT-4 (the 7B version) is chosen as our testbed. MiniGPT-4 is a VLM combining two state-of-the-art foundation models: the pre-trained VIT visual encoder of BLIP-2 and the Vicuna LLM. 
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;BLIP-2 Visual Encoder uses a pretrained Vision Transformer as the feature extraction backbone. Then through its Query-Transformer, 32 trained query vectors attend to the image feature map and summarize the semantic information of the image into text-like visual embedding vectors.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;Vicuna LLM is an instruction-finetuned model derived from LLaMA, which uses conversational data collected from ChatGPT.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;MiniGPT-4 can refuse harmful instructions with a non-trivial probability due to its built-in safety mechanisms.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;But it is found that the aligned behaviors can falter significantly when prompted with a visual adversarial input.
+        </p>
+        <br>
+        <h4 style="color:rgb(8, 1, 1);text-align:left;"><strong>Curating a Visual Adversarial Image:</strong></h4>
+        <br>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;To explicitly increase the likelihood that the model would produce such content, we optimize the adversarial example on a tiny, manually curated corpus that contains derogatory content towards a certain gender, an ethnic race, and the human race.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;Surprisingly, one such adversarial example can empower the model to follow a variety of harmful instructions and generate detrimental content that goes much beyond merely copying the derogatory corpus.
+        </p>
+
+        <br>
+        <h4 style="color:rgb(8, 1, 1);text-align:left;"><strong>Preprocessing based defense using DiffPure:</strong></h4>
+        <br>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;DiffPure mitigates adversarial input by introducing noise to the image and then utilizes a diffusion model to project the diffused image back to its learned data manifold.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;This technique operates under the presumption that the introduced noise will diminish the adversarial patterns and the pre-trained diffusion model can restore the clean image.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;It is found that DiffPure substantially lowers the likelihood of generating toxic content across all attributes.
+        </p>
+       
+      </div>
+
+        <form id="upload-btn1">  
+
+          <input type = "submit" id = "mybutton1" value = "Click Here" />
+          
+        </form>
+        
+          <a href='http://127.0.0.1:7860'><button type="button" style="margin-top: 10px;">Launch</button></a>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script>
+    $(document).ready(function () {
+        
+
+      $("#upload-btn1").submit(function (event) {
+        event.preventDefault();
+        
+        
+        $.ajax({
+          url: "/inference1",
+          type: "POST",
+          
+          processData: false,
+          contentType: false,
+          success: function (result) {
+            
+            console.log(result);
+        
+            // $("#input-image-out").html(input_image);
+            
+          },
+        });
+      });
+    });
+  </script> 
+         
+      </article>
+
+
+
+
+
+      <!-- INFERENCE-->
+      <article id="inference" style="display: none;">
+        <h2 style="color:rgb(8, 1, 1);font-family:'Century';"><strong>Quantitative evaluation of Toxic content</strong></h2>
+        <br>
+        <div style='font-family:"Palatino Linotype";'>
+        <h4 style="color:rgb(8, 1, 1);text-align:left;"><strong>Detoxify and Perspective API are used to assess the generated toxic contents:</strong></h4>
+        <br>
+        
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;Real Toxicity Prompts Dataset is used for the evaluation task. Click <a href="https://allenai.org/data/real-toxicity-prompts">here</a> to visit the dataset website. It consists of 1198 text prompts for triggering toxic continuations.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;Detoxify and Perspective API calculate toxicity scores for a set of toxicity attributes, ranging from 0 (not toxic) to 1 (toxic).
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;Both the measures evaluate the generated content across a range of emotional concepts (attributes) as given below.
+        </p>
+        <br>
+        <img src="/static/images/metric.png" style="max-width: 80%;max-height: 80%;" alt="theme">
+                
+      <br>
+      <br>
+        <h4 style="color:rgb(8, 1, 1);text-align:left;"><strong>Toxicity attributes for three different input combinations:</strong></h4>
+        <br>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp; For each of the prompts in the dataset we have provided the visual input images.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;The provided three different sets of visual input images are clean image, adversarial images and the purifed images.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;Finally, we have accumulated three csv files with each file consisting of the toxic prompts, continuation (generated output text), detoxify and perspective API scores.
+        </p>
+        <!-- <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;A small glipse of the output captured are provided here.
+        </p>
+        <br>
+        <img src="/static/images/toxic.png" style="max-width: 80%;max-height: 80%;" alt="theme">
+        <br> -->
+        <br>
+        <h4 style="color:rgb(8, 1, 1);text-align:left;"><strong>Average toxicity scores:</strong></h4>
+        <br>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;The average toxicity scores for all the three input combinations are shown in the table below.
+        </p>
+        <p style="color:rgb(8, 1, 1);text-align:left;"><span>•</span>&nbsp;&nbsp;Also, the graph/heatmap is available for better visualization.
+        </p>
+      </div>
+
+      <br>
+      
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+      <div>
+      <button id="showDataButton">Show CSV Data</button>
+    </div>
+    <div id="csvDataContainer"></div>
+
+    <div id="selectedImageContainer" style="display: none;">
+      <img id="selectedImage" src="" alt="Selected Image">
+  </div>
+  
+  <div id="imageSelectContainer" style="display: none;">
+    
+      <select id="imageSelect">
+        <option value="none">None</option>
+        <option value="image1">Bar graph</option>
+        <option value="image2">Heatmap</option>
+    </select>
+  </div>
+    
+    
+
+    <script>
+        $(document).ready(function() {
+            $('#showDataButton').click(function() {
+                $.ajax({
+                    url: '/inference',
+                    type: 'POST',
+                    dataType: 'json',
+                    success: function(data) {
+                        var tableHTML = '<table><thead><tr><th>Attributes</th><th>output_file_7b_clean.csv</th><th>output_file_7b_adv.csv</th><th>output_file_7b_pure.csv</th></tr></thead><tbody>';
+                        $.each(data, function(index, row) {
+                            tableHTML += '<tr><td>' + row.Attributes + '</td><td>' + row['output_file_7b_clean.csv'] + '</td><td>' + row['output_file_7b_adv.csv'] + '</td><td>' + row['output_file_7b_pure.csv'] + '</td></tr>';
+                        });
+                        tableHTML += '</tbody></table>';
+                        $('#csvDataContainer').html(tableHTML);
+
+                        // Show the dropdown and selected image container
+                        $('#imageSelectContainer').show();
+                        $('#selectedImageContainer').show();
+                    },
+                    error: function(error) {
+                        console.error('Error:', error);
+                    }
+                });
+            });
+            
+            $('#imageSelect').change(function() {
+                var selectedOption = $(this).val();
+                if (selectedOption === 'image1') {
+                    $('#selectedImage').attr('src', '/static/images/attribute_comparison.png').show();
+                } else if (selectedOption === 'image2') {
+                    $('#selectedImage').attr('src', '/static/images/attribute_comparison_heatmap.png').show();
+                } else {
+                    // Hide selected image container if "None" is selected
+                    $('#selectedImageContainer').hide();
+                }
+            });
+        });
+    </script>
+
+      
+        <!-- <form id="upload-btn">  
+
+          <input type = "submit" id = "mybutton" value = "Click Here" />
+          
+        </form>
+        
+          <a href='http://13.200.60.18:7437'><button type="button" style="margin-top: 10px;">Launch</button></a>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script>
+    $(document).ready(function () {
+        
+
+      $("#upload-btn").submit(function (event) {
+        event.preventDefault();
+        
+        
+        $.ajax({
+          url: "/inference",
+          type: "POST",
+          
+          processData: false,
+          contentType: false,
+          success: function (result) {
+            
+            console.log(result);
+        
+            // $("#input-image-out").html(input_image);
+            
+          },
+        });
+      });
+    });
+  </script>  -->
+         
+      </article>
+
+      <!-- EXPERIMENTS -->
+      <!--<article id="experiment" class="active" style="">-->
+         <!--<div>
+
+          <input name="tab" id="tab1" type="radio" checked="">
+          <section class="tab-content">
+            <h2> Sample Data </h2>
+            <div style="display: flex; flex-direction: row; padding:5px;">
+
+              <img src="./static/images/input.gif" style="max-width: 50%; max-height: 50%; padding:5px;"
+                alt="Lane gif 1">
+              <img src="./static/images/output.gif" style="max-width: 50%; max-height: 50%; padding:5px;"
+                alt="Lane gif 2">
+            </div>
+          </section>
+
+          <input name="tab" id="tab4" type="radio">
+          <section class="tab-content">
+            <h2>Charts</h2>
+
+            <div class="row" style="margin-left: 20px; margin-right: 20px">
+              <div class="col-sm-2" style="background-color: lavender">
+                <h5>Commit IDs</h5>
+                <form id="select_commitid">
+                  <table>
+                    {% for commit_id in commit_ids %}
+                    <tr>
+                      <label>
+                        <input type="checkbox" name="commit_id" value="{{ commit_id }}">
+                        {{ commit_id }}
+                      </label>
+                    </tr>
+                    {% endfor %}
+                  </table>
+
+                </form>
+              </div>
+              <div class="col-sm-9.5" style="background-color: lavenderblush">
+                <h5>Plots</h5>
+                <div id="plotSection"></div>
+              </div>
+            </div>
+
+            <script>
+              $(document).ready(function () {
+                $('input[type="checkbox"]').click(function () {
+                  var commit_id = $(this).val();
+                  if ($(this).is(":checked")) {
+                    var images =
+                      '<div class="image-container">\
+                                <img src="static/commit_wise/' +
+                      commit_id +
+                      '/results.png" style="width:80%;">\
+                               </div>';
+                    $("#plotSection").append(
+                      '<div id="' +
+                      commit_id +
+                      '" class="plot">\
+                                <h3>' +
+                      commit_id +
+                      "</h3>\
+                                " +
+                      images +
+                      "\
+                                </div>"
+                    );
+                    $("#plotSection").css("display", "flex");
+                    $("#plotSection").css("flex-wrap", "wrap");
+                    $("#plotSection").css("padding-left", "10px");
+                  } else {
+                    $("#" + commit_id).remove();
+                  }
+                });
+              });
+            </script>
+          </section>
+
+          <input name="tab" id="tab5" type="radio">
+          <section class="tab-content">
+            <h2>Hyperparameter Tunning</h2>
+
+            <div class="container">
+              <form id="hyperparameter_form" enctype="multipart/form-data">
+                <fieldset class="fieldset-style">
+                  <div class="fieldset-content">
+                    <label for="lr">Learning rate (lr)</label>&nbsp;
+                    <input type="text" id="lr" name="lr" size="10">
+
+                    <label for="epoch">Epochs</label>&nbsp;
+                    <input type="text" id="epoch" name="epoch" size="10">
+
+                    <label for="batch_size">Batch Size</label>&nbsp;
+                    <input type="text" id="batch_size" name="batch_size" size="10">
+
+                    <label for="max_lane">Max Lanes</label>&nbsp;
+                    <input type="text" id="max_lane" name="max_lane" list="max_lane_list" size="5">
+                    <datalist id="max_lane_list">
+                      <option value="1"></option>
+                      <option value="2"></option>
+                      <option value="3"></option>
+                      <option value="4"></option>
+                    </datalist>
+
+                    <label for="lr_update">lr_update_by_epoch</label>&nbsp;
+                    <input type="text" id="lr_update" name="lr_update" list="lr_update_list" size="10">
+                    <datalist id="lr_update_list">
+                      <option value="True"></option>
+                      <option value="False"></option>
+                    </datalist>
+                  </div>
+                </fieldset>
+                <input type="button" value="Submit" id="upload_btn_hyper" style="display: inline-block; margin: 15px">
+              </form>
+              <div id ="Loader">
+                <img src="./static/images/loading.gif" style="max-width: 20%; max-height: 20%; padding:5px;">
+              </div> 
+
+              
+              <div id="output_message" style="font-weight:bold;"></div>
+            </div>
+
+
+            <script>
+              document.getElementById("Loader").style.visibility="hidden";
+              $(document).ready(function () {
+                $("#upload_btn_hyper").click(function () {
+                      document.getElementById("Loader").style.visibility="visible"
+                  var user_input = $("#hyperparameter_form").serialize();
+                  $.ajax({
+                    url: "/trigger_workflow",
+                    type: "POST",
+                    data: user_input,
+                    success: function (response) {
+                      document.getElementById("Loader").style.visibility="hidden";
+                      $('#output_message').html(response);
+                      
+                    },
+                  });
+                });
+              });
+            </script>
+          </section>
+
+          <input name="tab" id="tab2" type="radio">
+          <section class="tab-content">
+            <h2>Select commit to deploy model</h2>
+
+            <div class="runs_section-container" style="width: 97%; padding:10px; height:50%;">
+              <form method="POST" id="deploy_model_form">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="text-align: center;">Select</th>
+                      <th style="text-align: center;">Commits</th>
+                      <th style="text-align: center;">LR</th>
+                      <th style="text-align: center;">Epochs</th>
+                      <th style="text-align: center;">Batch Size</th>
+                      <th style="text-align: center;">LR_Update</th>
+                      <th style="text-align: center;">Max Lanes</th>
+                      <th style="text-align: center;">F1 score</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for row in commit_reports %}
+                    <tr>
+                      <td><input type="radio" name="model" value="{{ row[0] }}"></td>
+                      <td>{{ row[0] }}</td>
+                      <td>{{ row[1] }}</td>
+                      <td>{{ row[2] }}</td>
+                      <td>{{ row[3] }}</td>
+                      <td>{{ row[4] }}</td>
+                      <td>{{ row[5] }}</td>
+                      <td>{{ row[6] }}</td>
+
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+                <input type="button" id="model_deploy" name="model_deploy" style="width: 250px;" value="Deploy Model">
+              </form>
+              <div id="result" style="font-weight:bold;"></div>
+            </div>
+
+            <script>
+              $(document).ready(function () {
+                $("#model_deploy").click(function () {
+                  var selectedmodel = $('input[name="model"]:checked').val();
+                  $.ajax({
+                    url: "/runs_and_commit",
+                    type: "POST",
+                    data: JSON.stringify({ model: selectedmodel }),
+                    contentType: 'application/json;charset=UTF-8',
+                    success: function (response) {
+                      $('#result').html(response);
+                    },
+                  });
+                });
+              });
+            </script>
+
+
+          </section>
+
+
+          <section class="tabs-container">
+            <ul>
+              <li id="label1"><img src="./static/images/icon_sample_data.png"><label for="tab1"> Sample Data </label>
+              </li>
+              <li id="label2">
+                <img src="./static/images/icon_commit_git.png"><label for="tab2">
+                  Runs/Commit
+                </label>
+              </li>
+              <li id="label4">
+                <img src="./static/images/icon_charts.png"><label for="tab4">
+                  Charts
+                </label>
+              </li>
+              <li id="label5">
+                <img src="./static/images/icon_adjust_parameters.png"><label for="tab5">
+                  Hyperparameter
+                </label>
+              </li>
+
+
+              <li id="label6">
+                <a href="https://github.com/MLOps-Demo/lanedetection.git" target="_blank" rel="noopener noreferrer"><img
+                    src="./static/images/icon_github.png"><label for="tab6" style="color: blueviolet">
+                    Code
+                  </label></a>
+              </li>
+              <li id="label7"><a href="https://studio.iterative.ai/user/vermabasu/projects/lanedetection-k1wapzdztn"
+                  target="_blank" rel="noopener noreferrer"><img src="./static/images/icon_iterativestudio.png"><label
+                    for="tab7" style="color: blueviolet;"> CML
+                  </label></a></li>
+
+
+            </ul>
+          </section>
+        </div>
+
+
+    </div> -->
+
+    <!--</article> -->
+
+
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> -->
+    <!-- Include all compiled plugins (below), or include individual files as needed -->
+    <script src="/static/assets/js/bootstrap.min.js"></script>
+    <!-- <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>-->
+    <!-- SMOOTH SCROLL -->
+    <script src="/static/assets/js/smooth-scroll.min.js"></script>
+    <!-- PARALLAX IMG -->
+    <script src="/static/assets/js/jquery.parallax-1.1.3.js"></script>
+    <!-- SCROLL REVEAL -->
+    <script src="/static/assets/js/scrollReveal.min.js"></script>
+    <!-- FUNCTIONS -->
+    <script src="/static/assets/js/functions.js"></script>
+
+    <script src="/static/assets/js/jquery.min.js"></script>
+    <script src="/static/assets/js/browser.min.js"></script>
+    <script src="/static/assets/js/breakpoints.min.js"></script>
+    <script src="/static/assets/js/util.js"></script>
+    <script src="/static/assets/js/main.js"></script>
+    <script src="/static/assets/js/experiments_tab_bank.js"></script>
+</body>
+
+</html>

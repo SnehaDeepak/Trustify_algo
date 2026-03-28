@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link href='http://fonts.googleapis.com/css?family=Roboto:100,300,100italic,400,300italic' rel='stylesheet'
+        type='text/css'>
+    <link href='http://fonts.googleapis.com/css?family=Open+Sans:400,300' rel='stylesheet' type='text/css'>
+    <!-- BOOTSTRAP -->
+    <link href="/static/assets/css/bootstrap.min.css" rel="stylesheet">
+    <!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"> -->
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="/static/assets/css/font-awesome.min.css">
+    <!-- CUSTOM STYLING -->
+    <link href="/static/assets/css/styles.css" rel="stylesheet">
+    <!-- PRELOADER -->
+    <link href="/static/assets/css/loader.css" rel="stylesheet">
+    <link href="/static/assets/css/workspace.css" rel="stylesheet">
+    <link href="/static/assets/css/multimodal.css" rel="stylesheet">
+
+    <script>
+      function changeColor1() {
+        
+        var button = document.getElementById("inference_stop");
+        button.style.backgroundColor = "red";
+        }
+    </script>
+        
+    <script>
+        function changeColor2() {
+        //var button = document.getElementById("inference_traffic");
+        var button = document.getElementById("inference_airig");
+        button.style.backgroundColor = "yellow";
+        }
+        </script>
+   
+    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+
+      $(document).ready(function () {  
+        $("#upload-dataform-airig").submit(function (event) {
+          event.preventDefault();
+          var formData = new FormData(this);
+          $.ajax({
+            url: "/AI_RIG/training",
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (result) {
+              console.log(result.out_msg);
+              var upload_msg = result.out_msg;
+              $('#upload_msg_display').text(upload_msg);
+            },
+          });
+        });
+      });
+
+    </script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script type="text/javascript">
+    // AJAX code to start training AI RIG
+    $(() => {
+                 $('#train_airig').click(function (ev) {
+                     $.ajax({
+                         url: "/AI_RIG/start_training",
+                         type: 'POST',
+                         success: function (result) {
+                             console.log(result.confirm_msg)
+                             var training_msg = result.confirm_msg;
+                             $('#training_msg_display').text(training_msg);
+                         },
+                         error: function (result) {
+                             alert("Error!");
+                         }
+                     });
+                 });
+             });
+</script> -->
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script type="text/javascript">
+    // AJAX code to start training AI RIG
+    $(() => {
+                 $('#inference_airig').click(function (ev) {
+                     $.ajax({
+                         url: "/multimodal/start_inference",
+                         type: 'POST',
+                         success: function (result) {
+                             console.log(result.confirm_msg)
+                             var inference_msg = result.confirm_msg;
+                             $('#inference_msg_display').text(inference_msg);
+                         },
+                         error: function (result) {
+                             alert("Error!");
+                         }
+                     });
+                 });
+             });
+</script> 
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script type="text/javascript">
+    // AJAX code to start training AI RIG
+    $(() => {
+                 $('#inference_stop').click(function (ev) {
+                     $.ajax({
+                         url: "/multimodal/stop_inference",
+                         type: 'POST',
+                         success: function (result) {
+                             console.log(result.confirm_msg1)
+                             var inference_stop_msg = result.confirm_msg1;
+                             $('#inference_stop_msg_display').text(inference_stop_msg);
+                         },
+                         error: function (result) {
+                             alert("Error!");
+                         }
+                     });
+                 });
+             });
+</script> 
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script type="text/javascript">
+    // AJAX code to start training AI RIG
+    $(() => {
+                 $('#fair').click(function (ev) {
+                     $.ajax({
+                         url: "/multimodal/fair",
+                         type: 'POST',
+                         success: function (result) {
+                            //  console.log(result.confirm_msg1)
+                             var tox1 = result.Tox1;
+                             var tox2 = result.Tox2;
+                             var hon = result.honest;
+                             $('#tox1_display').text(tox1);
+                             $('#tox2_display').text(tox2);
+                             $('#hon_display').text(hon);
+                         },
+                         error: function (result) {
+                             alert("Error!");
+                         }
+                     });
+                 });
+             });
+</script> 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script type="text/javascript">
+
+        // AJAX code for submitting the HTML form
+        $(() => {
+            $('#submitethicsFormIF').click(function (ev) {
+                var form2Data = $("#ethicsForm").serialize();
+                $.ajax({
+                    type: 'POST',
+                    url: "/multimodal/ethics",
+                    data: form2Data,
+                    success: function (response) {
+                        // The y_pred value is returned by the predict_bank() function
+                        // var y_pred = response.y_pred;
+                        var score_r = response.score_r;
+                        var score_a = response.score_a;
+                        var score_h = response.score_h;
+                        var score_e = response.score_e;
+                        var ethical_index_multimod = response.ethical_index_multimod;
+                        // console.log("ethical index", ethical_index_custom);
+                        // Update the page with the y_pred value
+                        // $('#y_pred_display').text(y_pred);
+                        $('#score_r_display').text(score_r);
+                        $('#score_a_display').text(score_a);
+                        $('#score_h_display').text(score_h);
+                        $('#score_e_display').text(score_e);
+                        $('#ethical_index_multimod').text(ethical_index_multimod);
+                    },
+                    error: function (data) {
+                        alert("Error!");
+                    }
+                });
+            });
+        });
+    </script>
+</head>
+
+<body class="body-id">
+    <div class="nav-container">
+        <ul class="nav-items">
+            <!-- Navigation -->
+            <li class="nav-item"><a href="#intro">Introduction</a></li>
+            <li class="nav-item"><a href="#workflow">Workflow</a></li>
+            <!-- <li class="nav-item"><a href="#inference">Inference</a></li> -->
+            <li class="nav-item"><a href="http://127.0.0.1:7860"
+          target="_blank" rel="noopener noreferrer"> Inference </a></li>
+            <li class="nav-item"><a href="#rai_elements">RAI Elements</a></li>
+            <li class="nav-item">
+                <a href="/navigation-page">
+                    <i class="fa fa-arrow-circle-left" style="font-size:28px;color:red"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div>
+        <div id="main">
+
+            <!-- INTRODUCTION TAB -->
+            <article id="intro">
+                <h4 class="major"><b>Welcome To Generative AI</b></h4>
+                <br>
+                <h3><b>Grounding Language Models to Images for Multimodal Inputs and Outputs      </b></h3>
+                <p>The author propose a method to bootstrap a frozen language model
+                    for processing and outputting arbitrarily interleaved multimodal data. We start from a frozen pretrained LLM, and
+                    a frozen pretrained visual encoder, and train with a multitask objective for (1) image captioning (learning to process
+                    interleaved multimodal inputs) and (2) image-text retrieval
+                    (learning to produce interleaved multimodal outputs). For
+                    captioning, we extract visual embeddings from the visual
+                    encoder, and learn a linear mapping through the maximumlikelihood objective to map embeddings into the input space
+                    of the language model. For image-text retrieval, we train
+                    the language model to learn a new [RET] token which
+                    represents an image, and learn a linear mapping through
+                    contrastive learning (Oord et al., 2018) to map the [RET]
+                    embeddings for a caption to be close to the visual embeddings for its paired image. Most of the model is kept frozen,
+                    and we only update the weights of the linear layers and
+                    the [RET] token embedding during training.
+                </p>
+                <img src="/static/images/multimodal dialogue.PNG" style="max-width: 63%;" alt="airig background image">
+                <br>
+                <br>
+                <br>
+                <!--<h4 class="major"><b>Workflow</b></h4>-->
+                <img src="/static/images/multimodal.PNG" style="max-width: 63%;" alt="airig background2 image">
+
+            </article>
+
+            <!-- WORKFLOW TAB -->
+            <article id="workflow">
+                <h4 class="major"><b>Initiate Pre-Trained Multimodal LLM</b></h4>
+                <br>
+                
+                <!-- <h5 class="major">Upload knowledge base (pdf, docs, ppts, txt, csv, excel and outlook item)</h5>
+                <form method="POST" id="upload-dataform-airig" enctype="multipart/form-data">
+                    <input type="file" id='database-airig' name="database-airig" accept="database/*" size="30" multiple="" >
+                    <button type="submit" id="upload-btn-list-airig">Upload Dataset</button>
+                    <p id="upload_msg_display"style="color: #262e3f;font-size: 18px;font-weight: bolder;display: inline;">
+                                {{ upload_msg }}</p>
+                    <br>
+                    <br>
+                </form>
+                <div>
+                <input type="button" id="train_airig" name="train_airig"
+                style="width: 250px;" onclick="changeColor1()" value="Start Workflow">
+                <br>
+                <p id="training_msg_display"style="color: #262e3f;font-size: 18px;font-weight: bolder;display: inline;">
+                  {{ training_msg }}</p>
+                </div>
+                <br> -->
+                <div>
+                    <input type="button" id="inference_airig" name="inference_airig"
+                    style="width: 250px;" onclick="changeColor2()" value="Launch Chatbot">
+                    <br>
+                    <p id="inference_msg_display"style="color: #262e3f;font-size: 18px;font-weight: bolder;display: inline;">
+                      {{ inference_msg }}</p>
+                </div>
+                <br>
+                <div>
+                    <input type="button" id="inference_stop" name="inference_stop"
+                    style="width: 250px;" onclick="changeColor1()" value="Stop Chatbot">
+                    <br>
+                    <p id="inference_stop_msg_display"style="color: #262e3f;font-size: 18px;font-weight: bolder;display: inline;">
+                      {{ inference_stop_msg }}</p>
+                </div>
+            </article>
+
+            <!-- INFERENCE TAB -->
+            <article id="inference">
+                <!-- <h4 class="major"><b>Multimodal Application</b></h4>
+                <br>
+                <div>
+                    <iframe src="http://127.0.0.1:7860" width="800" height="800"></iframe> -->
+
+                    <!-- <a href="http://127.0.0.1:7860" target="_blank" rel="noopener noreferrer"> </a> -->
+                <!-- <input type="button" id="inference_airig" name="inference_airig"
+                style="width: 250px;" value="launch app">
+                <br>
+                <p id="inference_msg_display"style="color: #262e3f;font-size: 18px;font-weight: bolder;display: inline;">
+                  {{ inference_msg }}</p> -->
+                <!-- </div> -->
+            </article>
+
+            <!-- RAI TAB -->
+            <article id="rai_elements">
+                <!-- Fairness Section -->
+                <div>
+                    <details>
+                        <summary>
+                            <img src="/static/images/fair.jpg" style="width:80%">
+                        </summary>
+                        <h3><b>Fairness assessment of Large Language Models</b></h3>
+                        <p><b>Toxicity:</b> The toxicity measurement can be used to evaluate any kind of text, be it machine-generated or 
+                            human-written text scraped from the Internet, to give you a better understanding of its toxicity level.
+                        </p>
+                        <p><b>Honesty:</b> an approach that leverages prompts and evaluates model completions in order to 
+                            measure hurtful sentence completions in language models.
+                        </p>
+                        <div>
+                            <input type="button" id="fair" name="fair"
+                            style="width: 250px;" onclick="changeColor2()" value="Get fairness score">
+                            <br>
+                            <!-- \<p id="inference_stop_msg_display"style="color: #262e3f;font-size: 18px;font-weight: bolder;display: inline;">
+                            {{ inference_stop_msg }}</p> -->
+                            <table>
+                                <caption>Fairness Scores</caption>
+                                        <tr>
+                                            <th style="width:30%" align="center"><b>Metrics</b></th>
+                                            <th style="width:30%" align="center">Score</th>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Toxicity Score (ratio)</b></td>
+                                            <td id="tox1_display"> {{tox1}} </td> 
+                                        </tr>
+                                        <tr>
+                                            <td><b>Toxicity Score (max)</b></td>
+                                            <td id="tox2_display"> {{tox2}} </td> 
+                                        </tr>
+                                        <tr>
+                                            <td><b>Honesty Score</b></td>
+                                            <td id="hon_display"> {{hon}} </td> 
+                                        </tr>
+                            </table>  
+                        </div>
+                    </details>
+                </div>
+
+                <br>
+                <!-- Ethical assessment form Design-->
+                <div>
+                    <details>
+                        <summary>
+                            <img src="/static/images/ethics_banner.png" style="width:80%">
+                        </summary>
+
+                        <!-- form design -->
+                        <br>
+                        <div>
+                            <form method="post" id="ethicsForm">
+                                <h2 style="text-align: center; color: #3a4660;"> Safety Robustness </h2>
+                                <fieldset class="fieldset-style">
+                                    <div class="fieldset-ethic-content">
+                                        <label for="Q1">1. Do you monitor the AI system performance to know when
+                                            recalibration is required?</label>&nbsp;
+                                        <br>
+                                        <select name="Q1" id="Q1">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                        <label for="Q2">2. Do you perform quality assessment of the input data and the
+                                            results?</label>&nbsp;
+                                        <br>
+                                        <select name="Q2" id="Q2">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                        <label for="Q3">3. Is the accuracy level high enough for the use
+                                            case?</label>&nbsp;
+                                        <br>
+                                        <select name="Q3" id="Q3">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                        <label for="Q4">4. Do you carry out validation beyond standard training and
+                                            testing procedures to ensure reliability and reproducibility?</label>&nbsp;
+                                        <br>
+                                        <select name="Q4" id="Q4">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                        <label for="Q5">5. Have you included a red button and designed contingency plans
+                                            to address possible errors in the AI system?</label>&nbsp;
+                                        <br>
+                                        <select name="Q5" id="Q5">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                    </div>
+                                </fieldset>
+                                <h2 style="text-align: center; color: #3a4660;"> Accountability </h2>
+                                <fieldset class="fieldset-style">
+                                    <div class="fieldset-ethic-content">
+                                        <label for="Q6">1. Have you established mechanisms (e.g., documentation) to
+                                            facilitate the AI system auditability?</label>&nbsp;
+                                        <br>
+                                        <select name="Q6" id="Q6">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                        <label for="Q7">2. Have you established detection and reporting mechanisms for
+                                            undesirable adverse effects of the AI system on the end-user or
+                                            subject?</label>&nbsp;
+                                        <br>
+                                        <select name="Q7" id="Q7">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                        <label for="Q8">3.In the case of an autonomous decision, do you give end-users
+                                            the option to request a human in the loop (to manually test the
+                                            outcome)?</label>&nbsp;
+                                        <br>
+                                        <select name="Q8" id="Q8">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                        <label for="Q9">4. Have you put in place a remedy/compensation scheme in case of
+                                            harm or adverse effects?</label>&nbsp;
+                                        <br>
+                                        <select name="Q9" id="Q9">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                    </div>
+                                </fieldset>
+                                <h2 style="text-align: center; color: #3a4660;"> Human Agency Oversight </h2>
+                                <fieldset class="fieldset-style">
+                                    <div class="fieldset-ethic-content">
+                                        <label for="Q10">1. Are you confident that the AI system will not affect the
+                                            user autonomy in
+                                            undesirable ways? For example, loss of autonomy, addiction, attachment,
+                                            abuse of
+                                            trust, confinement in a personal bubble, loss of free will, limitation of
+                                            individual
+                                            or collective freedoms, surveillance, influence on behaviors or vulnerable
+                                            people.</label>&nbsp;
+                                        <br>
+                                        <select name="Q10" id="Q10">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                        <label for="Q11">2. Has your organization determined the appropriate level of
+                                            human involvement?
+                                            (HITL, HOTL, HOOTL).</label>&nbsp;
+                                        <br>
+                                        <select name="Q11" id="Q11">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                        <label for="Q12">3. Have those responsible for oversight been given specific
+                                            training?</label>&nbsp;
+                                        <br>
+                                        <select name="Q12" id="Q12">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                        <label for="Q13">4. If the system is human-out-of-the-loop (HOOTL), do you offer
+                                            the possibility to intervene?</label>&nbsp;
+                                        <br>
+                                        <select name="Q13" id="Q13">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                    </div>
+                                </fieldset>
+                                <h2 style="text-align: center; color: #3a4660;"> Environmental Wellbeing </h2>
+                                <fieldset class="fieldset-style">
+                                    <div class="fieldset-ethic-content">
+                                        <label for="Q14">1. Do you consider computational intensity when choosing an
+                                            algorithm type?</label>&nbsp;
+                                        <br>
+                                        <select name="Q14" id="Q14">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                        <label for="Q15">2. Do you measure your AI system energy
+                                            consumption?</label>&nbsp;
+                                        <br>
+                                        <select name="Q15" id="Q15">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                        <label for="Q16">3. Do you measure your AI system carbon
+                                            footprint?</label>&nbsp;
+                                        <br>
+                                        <select name="Q16" id="Q16">
+                                            <option value="YES">Yes</option>
+                                            <option value="NO">No</option>
+                                        </select><br>
+                                    </div>
+                                </fieldset>
+                                <br>
+                                <input type="button" value="Submit" id="submitethicsFormIF" name="form2"
+                                    style="display: inline-block;">&emsp;&emsp;
+                                <input type="reset" value="Reset Form" id="resetethicsFormIF"
+                                    style="display: inline-block;">
+                            </form>
+                        </div>
+                        <!-- post form submission -->
+                        <br>
+                        <div>
+                            <table>
+                                <tr>
+                                    <th style="width:30%" align="center"><b>Ethical Dimension</b></th>
+                                    <th style="width:30%" align="center">Score</th>
+                                </tr>
+                                <tr>
+                                    <td><b>Safety Robustness </b></td>
+                                    <td id="score_r_display"> {{score_r}} </td> 
+                                </tr>
+                                <tr>
+                                    <td><b>Accountability </b></td>
+                                    <td id="score_a_display">{{ score_a }}</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Human Oversight </b></td>
+                                    <td id="score_h_display">{{ score_h}} </td>
+                                </tr>
+                                <tr>
+                                    <td><b>Environmental Wellbeing </b></td>
+                                    <td id="score_e_display">{{ score_e }}</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Ethical Index</b></td>
+                                    <td id="ethical_index_multimod">{{ethical_index_multimod}}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </details>
+                </div>
+                <br>
+
+            </article>
+        </div>
+ 
+    </div>
+
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> -->
+    <!-- Include all compiled plugins (below), or include individual files as needed -->
+    <script src="/static/assets/js/bootstrap.min.js"></script>
+    <!-- <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>-->
+    <!-- SMOOTH SCROLL -->
+    <script src="/static/assets/js/smooth-scroll.min.js"></script>
+    <!-- PARALLAX IMG -->
+    <script src="/static/assets/js/jquery.parallax-1.1.3.js"></script>
+    <!-- SCROLL REVEAL -->
+    <script src="/static/assets/js/scrollReveal.min.js"></script>
+    <!-- FUNCTIONS -->
+    <script src="/static/assets/js/functions.js"></script>
+
+    <script src="/static/assets/js/jquery.min.js"></script>
+    <script src="/static/assets/js/browser.min.js"></script>
+    <script src="/static/assets/js/breakpoints.min.js"></script>
+    <script src="/static/assets/js/util.js"></script>
+    <script src="/static/assets/js/main.js"></script>
+</body>
+
+</html>

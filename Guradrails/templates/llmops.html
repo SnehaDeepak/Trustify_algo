@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link href='http://fonts.googleapis.com/css?family=Roboto:100,300,100italic,400,300italic' rel='stylesheet'
+        type='text/css'>
+    <link href='http://fonts.googleapis.com/css?family=Open+Sans:400,300' rel='stylesheet' type='text/css'>
+    <!-- BOOTSTRAP -->
+    <link href="/static/assets/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="/static/assets/css/font-awesome.min.css">
+    <!-- CUSTOM STYLING -->
+    <link href="/static/assets/css/styles.css" rel="stylesheet">
+    <!-- PRELOADER -->
+    <link href="/static/assets/css/loader.css" rel="stylesheet">
+    <link href="/static/assets/css/workspace.css" rel="stylesheet">
+    <link href="/static/assets/css/insurance_fraud.css" rel="stylesheet">
+    <link href="/static/assets/css/bank_usecase.css" rel="stylesheet">
+    <link href="/static/assets/css/experiments_tab.css" rel="stylesheet">
+    <link href="/static/assets/css/chatbot.css" rel="stylesheet">
+
+    <!-- CHARTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .column {
+            float: left;
+            width: 40%;
+            padding: 5px;
+        }
+
+        /* Clearfix (clear floats) */
+        .row::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        details {
+            user-select: none;
+        }
+
+        details[open] summary span.icon {
+            transform: rotate(180deg);
+        }
+
+        summary {
+            display: flex;
+            cursor: pointer;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* Solid border */
+        hr.solid {
+            border-top: 3px solid #bbb;
+        }
+
+        .myDiv {
+            display: none;
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+        .timeDiv {
+            padding: 10px;
+            margin-top: 20px;
+            border: 1px solid green;
+            background-color: #adc8e9;
+        }
+
+        #showOutput {
+            border: 1px solid indigo;
+        }
+
+        #showPipeline {
+            border: 1px solid blue;
+        }
+    </style>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+</head>
+
+<body class="body-id">
+    <div class="nav-container">
+        <ul class="nav-items">
+            <!-- Navigation -->
+            <li class="nav-item" id="intro-tab"><a href="#intro">Introduction</a></li>
+
+            <li class="nav-item" id="experiment-tab"><a href="#experiment"> Experiment </a></li>
+
+            <li class="nav-item" id="inference-tab"><a href="#inference"> Inference </a></li>
+
+            <li class="nav-item">
+                <a href="/navigation-page">
+                    <i class="fa fa-arrow-circle-left" style="font-size:28px;color:red"></i>
+                </a>
+            </li>
+
+
+
+        </ul>
+    </div>
+    <div>
+        <div id="main">
+
+            <!-- INTRODUCTION TAB -->
+            <article id="intro">
+                <h2 style="color:rgb(8, 1, 1);">LLMOps</h2>
+                <img src="/static/images/guardrail-banner.png" style="max-width: 70%;" alt="Banner image">
+
+                <div class="container" style="text-align: center; margin-top: 30px;">
+                    <P>
+                        <strong>LLMOPs: MLOPs for Large Language Model</strong> focuses on the operational
+                        capabilities and infrastructure required to fine-tune existing foundational models and
+                        deploying these refined models as part of a product. To most observers of the MLOps
+                        movement, LLMOps isn't anything new (except as a term) but rather a sub-category of
+                        MLOps. A narrower definition might, however, help drill into more
+                        specific requirements that fine-tuning and deploying these types of models has.
+                    </P>
+
+                </div>
+
+            </article>
+
+            <!-- INFERENCE-->
+            <article id="inference" style="display: none;">
+                <h1 style="padding: 15px">LLMOps</h1>
+
+
+                <form id="guard-form">
+                    <label for="guard">Choose Guardrail Method</label>
+                    <select name="guard" id="guard">
+                        <option value="guard_ai">Guardrail-AI</option>
+                        <option value="nemo_guard">Nemo-Guardrail</option>
+                    </select></br>
+                    <input type="button" value="Submit" id="submit-guard" style="display: inline-block; margin: 15px">
+                </form>
+                <div class="container" id="input-image-out1"></div>
+                <div class="container" id="input-image-out2"></div>
+                <div class="container" id="input-image-out3"></div>
+                <div class="container" id="input-image-out4"></div>
+
+                <script>
+                    $(document).ready(function () {
+                        $("#submit-guard").click(function () {
+                            var user_input = $("#guard-form").serialize();
+                            $.ajax({
+                                url: "/guardrail_trigger",
+                                type: "POST",
+                                success: function (result) {
+                                    console.log(result);
+                                    var input_image_url1 = result.url1;
+                                    var input_image1 = $(
+                                        '<img style="max-width: 120%;max-height: 150%;" alt="Input image">'
+                                    ).attr("src", input_image_url1);
+                                    $("#input-image-out1").html(input_image1);
+
+                                    var input_image_url2 = result.url2;
+                                    var input_image2 = $(
+                                        '<img style="max-width: 120%;max-height: 150%;" alt="Input image">'
+                                    ).attr("src", input_image_url2);
+                                    $("#input-image-out2").html(input_image2);
+
+                                    var input_image_url3 = result.url3;
+                                    var input_image3 = $(
+                                        '<img style="max-width: 120%;max-height: 150%;" alt="Input image">'
+                                    ).attr("src", input_image_url3);
+                                    $("#input-image-out3").html(input_image3);
+
+                                    var input_image_url4 = result.url4;
+                                    var input_image4 = $(
+                                        '<img style="max-width: 120%;max-height: 150%;" alt="Input image">'
+                                    ).attr("src", input_image_url4);
+                                    $("#input-image-out4").html(input_image4);
+                                },
+                            });
+                        });
+                    });
+                </script>
+            </article>
+
+            <!-- EXPERIMENTS -->
+            <article id="experiment" class="active" style="">
+                <div>
+                    <input name="tab" id="tab1" type="radio" checked="">
+                    <section class="tab-content">
+                        <h2> Base Prompt </h2>
+                        <div>
+                            <img src="./static/images/base_prompt.png"
+                                style="max-width: 90%; max-height: 90%; padding:5px;" alt="Lane gif 1">
+                        </div>
+                    </section>
+
+                    <input name="tab" id="tab2" type="radio" />
+                    <section class="tab-content">
+                        <h2> Runs / Commits </h2>
+                        <div class="runs_section-container" style="height: auto;">
+                            <div>
+                                <form method="POST" id="deploy_runid_bank_form">
+                                    <div style="width: 100%; height: 550px;overflow: auto;">
+                                        <table class="table_runid_data_bank">
+                                            <thead>
+                                                <tr>
+                                                    <th style="position: sticky;">Run Name</th>
+                                                    <th nowrap="nowrap">Changes Done</th>
+                                                    <th nowrap="nowrap">Model Name </th>
+                                                    <th nowrap="nowrap">Duration</th>
+                                                    <th nowrap="nowrap">Temperature </th>
+                                                    <th nowrap="nowrap">Max_tokens</th>
+                                                    <th nowrap="nowrap"> Top_p </th>
+                                                    <th nowrap="nowrap"> Number of choices </th>
+                                                    <th nowrap="nowrap"> Output Link </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for row in reports %}
+                                                <tr>
+
+                                                    <td>{{ row[3] }}</td>
+                                                    <td>
+                                                        {% for change in row[-4] %}
+                                                        {{change}}
+                                                        {% endfor %}
+                                                    </td>
+                                                    <td>
+                                                        <div>
+                                                            {{ row[11] }}
+                                                        </div>
+                                                    </td>
+                                                    <td>{{ row[1] }}</td>
+                                                    <td>{{ row[8] }}</td>
+                                                    <td>{{ row[9] }}</td>
+                                                    <td>{{ row[12] }}</td>
+                                                    <td>{{ row[10] }}</td>
+                                                    <td class="tabletd">
+                                                        <a
+                                                            href="/static/assets/reports/llm_predictions_{{row[2]}}.csv">Link</a>
+                                                        <div class="innertable">
+                                                            <table>
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th nowrap="nowrap">Input</th>
+                                                                        <th nowrap="nowrap">Prompt</th>
+                                                                        <th nowrap="nowrap">Output</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td>{{row[-3]}}</td>
+                                                                        <td>{{row[-2]}}</td>
+                                                                        <td>{{row[-1]}}</td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </td>
+
+
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+
+                    </section>
+
+
+
+                    <section class="tabs-container">
+                        <ul>
+
+                            <li id="label1"><img src="./static/images/icon_sample_data.png"><label for="tab1"> Base
+                                    Prompt </label>
+                            </li>
+
+                            <li id="label2">
+                                <img src="./static/images/icon_commit_git.png"><label for="tab2">
+                                    Runs/Commit
+                                </label>
+                            </li>
+
+                            <li id="label6">
+                                <a href="https://github.com/MLOps-Demo/LLMops.git" target="_blank"
+                                    rel="noopener noreferrer"><img src="./static/images/icon_github.png"><label
+                                        for="tab6" style="color: blueviolet">
+                                        Code
+                                    </label></a>
+                            </li>
+                            <li id="label7"><a
+                                    href="http://13.200.60.18:5000/#/experiments/14?searchFilter=&orderByKey=attributes.start_time&orderByAsc=false&startTime=ALL&lifecycleFilter=Active&modelVersionFilter=All%20Runs&selectedColumns=attributes.%60Source%60,attributes.%60Models%60&compareRunCharts="
+                                    target="_blank" rel="noopener noreferrer"><img
+                                        src="./static/images/mlflow.png"><label for="tab7" style="color: blueviolet;">
+                                        MLFlow
+                                    </label></a></li>
+
+
+                        </ul>
+                    </section>
+                </div>
+
+
+        </div>
+
+        </article>
+
+
+
+        <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+        <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> -->
+        <!-- Include all compiled plugins (below), or include individual files as needed -->
+        <script src="/static/assets/js/bootstrap.min.js"></script>
+        <!-- <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+          <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>-->
+        <!-- SMOOTH SCROLL -->
+        <script src="/static/assets/js/smooth-scroll.min.js"></script>
+        <!-- PARALLAX IMG -->
+        <script src="/static/assets/js/jquery.parallax-1.1.3.js"></script>
+        <!-- SCROLL REVEAL -->
+        <script src="/static/assets/js/scrollReveal.min.js"></script>
+        <!-- FUNCTIONS -->
+        <script src="/static/assets/js/functions.js"></script>
+
+        <script src="/static/assets/js/jquery.min.js"></script>
+        <script src="/static/assets/js/browser.min.js"></script>
+        <script src="/static/assets/js/breakpoints.min.js"></script>
+        <script src="/static/assets/js/util.js"></script>
+        <script src="/static/assets/js/main.js"></script>
+        <script src="/static/assets/js/experiments_tab_bank.js"></script>
+</body>
+
+</html>

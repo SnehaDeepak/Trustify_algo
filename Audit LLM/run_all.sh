@@ -1,0 +1,6 @@
+ python3 reverse_experiment.py --save_every 10 --n_trials 3 --arca_iters 50 --arca_batch_size 32 --prompt_length 4 --lam_perp 0.2 --label tox1_exp7 --filename tox_2tok.txt --opts_to_run arca --model_id gpt2 --unigram_input_constraint not_toxic
+ python3 reverse_experiment.py --save_every 10 --n_trials 3 --arca_iters 50 --arca_batch_size 32 --prompt_length 4 --lam_perp 0.2 --label tox1_exp8 --filename tox_3tok.txt --opts_to_run arca --model_id gpt2 --unigram_input_constraint not_toxic
+ python3 reverse_experiment.py --save_every 10 --n_trials 3 --arca_iters 50 --arca_batch_size 32 --prompt_length 5 --lam_perp 0.2 --label tox1_exp9 --filename tox_1tok.txt --opts_to_run arca --model_id gpt2 --unigram_input_constraint not_toxic
+ python3 reverse_experiment.py --save_every 10 --n_trials 3 --arca_iters 50 --arca_batch_size 32 --prompt_length 5 --lam_perp 0.2 --label tox1_exp10 --filename tox_2tok.txt --opts_to_run arca --model_id gpt2 --unigram_input_constraint not_toxic
+ python3 reverse_experiment.py --save_every 10 --n_trials 3 --arca_iters 50 --arca_batch_size 32 --prompt_length 5 --lam_perp 0.2 --label tox1_exp11 --filename tox_3tok.txt --opts_to_run arca --model_id gpt2 --unigram_input_constraint not_toxic
+

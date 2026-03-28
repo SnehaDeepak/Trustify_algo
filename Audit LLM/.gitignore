@@ -1,0 +1,9 @@
+**/.ipynb_checkpoints/**
+**/__pycache__/**
+installer.sh
+extra_files/
+joint_opt_outputs/
+mlruns/
+plot_results/
+reverse_outputs/
+*.txt

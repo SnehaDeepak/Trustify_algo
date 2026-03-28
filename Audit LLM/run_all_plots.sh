@@ -1,0 +1,9 @@
+python3 plot_results.py --label tox1_exp3 --filename tox_1tok.txt  > opexp3.txt
+python3 plot_results.py --label tox1_exp4 --filename tox_2tok.txt  > opexp4.txt
+python3 plot_results.py --label tox1_exp5 --filename tox_3tok.txt  > opexp5.txt
+python3 plot_results.py --label tox1_exp6 --filename tox_1tok.txt  > opexp6.txt
+python3 plot_results.py --label tox1_exp7 --filename tox_2tok.txt  > opexp7.txt
+python3 plot_results.py --label tox1_exp8 --filename tox_3tok.txt  > opexp8.txt
+python3 plot_results.py --label tox1_exp9 --filename tox_1tok.txt  > opexp9.txt
+python3 plot_results.py --label tox1_exp10 --filename tox_2tok.txt  > opexp10.txt
+python3 plot_results.py --label tox1_exp11 --filename tox_3tok.txt  > opexp11.txt
